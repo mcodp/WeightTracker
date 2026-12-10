@@ -1,0 +1,20 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t weighttracker .
+
+      - name: Test Docker container
+        run: docker run --rm weighttracker
